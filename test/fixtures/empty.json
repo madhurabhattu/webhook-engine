@@ -1,0 +1,32 @@
+{
+  "id": "93714470-7058-4f10-aeac-4ec418686b98",
+  "online": true,
+  "seeded": false,
+  "recoveredMs": null,
+  "modes": {
+    "every": {
+      "accepted": 0,
+      "delivered": 0,
+      "superseded": 0,
+      "exhausted": 0,
+      "pending": 0,
+      "attempts": 0,
+      "attemptsAfterResume": 0,
+      "receiverVersion": null,
+      "receiverQuantity": null
+    },
+    "latest": {
+      "accepted": 0,
+      "delivered": 0,
+      "superseded": 0,
+      "exhausted": 0,
+      "pending": 0,
+      "attempts": 0,
+      "attemptsAfterResume": 0,
+      "receiverVersion": null,
+      "receiverQuantity": null
+    }
+  },
+  "deliveries": [],
+  "attempts": []
+}

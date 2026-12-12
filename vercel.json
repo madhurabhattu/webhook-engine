@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "outputDirectory": "public",
+  "functions": {
+    "api/consumer.js": {
+      "maxDuration": 60,
+      "experimentalTriggers": [
+        { "type": "queue/v2beta", "topic": "delivery-wakeup", "retryAfterSeconds": 15 }
+      ]
+    },
+    "api/runs.js": { "maxDuration": 30 },
+    "api/receiver.js": { "maxDuration": 15 }
+  },
+  "crons": [{ "path": "/api/reconcile", "schedule": "0 5 * * *" }]
+}

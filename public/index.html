@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f5f1">
+  <title>Webhook Engine — Delivery console</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Primary navigation">
+      <a class="brand" href="/" aria-label="Webhook Engine home"><span class="brand-mark">W</span><span>webhook<br>engine</span></a>
+      <div class="rail-label">WORKSPACE</div>
+      <a class="nav-item active" href="#console"><span class="nav-icon">◈</span> Delivery console</a>
+      <a class="nav-item" href="#history"><span class="nav-icon">◷</span> Event history</a>
+      <div class="rail-bottom"><span class="status-dot"></span><span>System operational</span><span class="rail-version">v1.0</span></div>
+    </aside>
+
+    <main id="console">
+      <header class="topbar"><div class="crumb">WORKSPACE <span>/</span> <b>Delivery console</b></div><div class="top-right"><span class="env-tag"><i></i> DEMO ENVIRONMENT</span><button class="icon-button" aria-label="Help" title="Help">?</button><div class="avatar" aria-hidden="true">WE</div></div></header>
+      <div class="content">
+        <section class="page-heading">
+          <div><div class="eyebrow">OPERATIONS / WEBHOOK DELIVERY</div><h1>Delivery console</h1><p class="subtitle">See how delivery strategy affects recovery when a receiver goes offline.</p></div>
+          <div class="run-box"><span class="run-label">ACTIVE RUN</span><span id="runId" class="run-id">No run selected</span><button id="copyRun" class="copy-button" aria-label="Copy run ID" disabled>⧉</button></div>
+        </section>
+
+        <div id="notice" class="notice" role="alert" hidden></div>
+        <section class="control-strip" aria-label="Demo controls">
+          <div class="control-intro"><span class="control-icon">⌘</span><div><strong>Run a recovery simulation</strong><span>One run, two delivery strategies, measured results.</span></div></div>
+          <div class="control-actions"><span id="receiverState" class="receiver-pill"><i></i> Receiver online</span><button id="newRun" class="button button-primary"><span>＋</span> New demo run</button><button id="pause" class="button button-secondary" disabled>Pause receiver</button><button id="seed" class="button button-secondary" disabled>Queue 100 events</button><button id="resume" class="button button-accent" disabled>Resume &amp; deliver</button><button id="late" class="button button-quiet" disabled>Test late arrival <span aria-hidden="true">↗</span></button></div>
+        </section>
+
+        <div class="section-title"><div><h2>Delivery comparison</h2><p>Same snapshot stream · same receiver · different queue policy</p></div><div class="live-label"><span class="pulse"></span> LIVE RUN DATA</div></div>
+        <section class="comparison" aria-label="Delivery modes">
+          <article class="mode-card" data-mode="every">
+            <div class="mode-head"><div class="mode-title"><span class="mode-icon every-icon">≋</span><div><div class="mode-kicker">MODE 01</div><h3>Deliver every event</h3></div></div><span class="mode-badge">STANDARD</span></div>
+            <p class="mode-description">Each accepted event is delivered independently. Nothing is skipped.</p>
+            <div class="stat-grid"><div class="stat"><span>ACCEPTED</span><strong data-stat="accepted">—</strong></div><div class="stat"><span>DELIVERED</span><strong data-stat="delivered">—</strong></div><div class="stat"><span>ATTEMPTS</span><strong data-stat="attempts">—</strong></div><div class="stat"><span>SUPERSEDED</span><strong data-stat="superseded">—</strong></div></div>
+            <div class="mode-footer"><span>Receiver state</span><strong><span data-stat="receiverVersion">—</span><small> version</small><span class="quantity"> · <span data-stat="receiverQuantity">—</span> units</span></strong></div>
+            <div class="progress-track"><span data-progress="every"></span></div>
+          </article>
+          <article class="mode-card latest-card" data-mode="latest">
+            <div class="mode-head"><div class="mode-title"><span class="mode-icon latest-icon">⌁</span><div><div class="mode-kicker">MODE 02</div><h3>Deliver latest state</h3></div></div><span class="mode-badge latest-badge">SNAPSHOT AWARE</span></div>
+            <p class="mode-description">Newer complete snapshots supersede stale pending versions.</p>
+            <div class="stat-grid"><div class="stat"><span>ACCEPTED</span><strong data-stat="accepted">—</strong></div><div class="stat"><span>DELIVERED</span><strong data-stat="delivered">—</strong></div><div class="stat"><span>ATTEMPTS</span><strong data-stat="attempts">—</strong></div><div class="stat"><span>SUPERSEDED</span><strong data-stat="superseded">—</strong></div></div>
+            <div class="mode-footer"><span>Receiver state</span><strong><span data-stat="receiverVersion">—</span><small> version</small><span class="quantity"> · <span data-stat="receiverQuantity">—</span> units</span></strong></div>
+            <div class="progress-track"><span data-progress="latest"></span></div>
+          </article>
+        </section>
+
+        <section class="lower-grid">
+          <article class="panel timeline-panel"><div class="panel-head"><div><h2>Run timeline</h2><p>Key events in this recovery run</p></div><span id="runStatus" class="status-tag">NO RUN</span></div><div id="timeline" class="timeline"><div class="empty-timeline"><span>◷</span><strong>Ready when you are</strong><p>Create a run to start collecting delivery evidence.</p></div></div></article>
+          <article class="panel evidence-panel"><div class="panel-head"><div><h2>Delivery evidence</h2><p>Latest attempts across both modes</p></div><button id="refresh" class="text-button" disabled>Refresh <span>↻</span></button></div><div class="table-wrap"><table><thead><tr><th>MODE / VERSION</th><th>STATUS</th><th>ATTEMPT</th><th>RESULT</th></tr></thead><tbody id="attemptRows"><tr><td colspan="4" class="table-empty">No attempt data yet</td></tr></tbody></table></div><div class="table-foot"><span id="attemptSummary">Waiting for events</span><span class="table-live"><i></i> AUTO REFRESH</span></div></article>
+        </section>
+        <footer><span><b>Webhook Engine</b> · Snapshot delivery demo</span><span>Only complete snapshots are eligible for coalescing.</span></footer>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
