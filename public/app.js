@@ -27,7 +27,7 @@ function updateControls() {
   const exists = Boolean(run);
   ui.newRun.disabled = busy;
   ui.pause.disabled = !exists || busy || !run.online;
-  ui.seed.disabled = !exists || busy || run.seeded || run.online === false;
+  ui.seed.disabled = !exists || busy || run.seeded || run.online;
   ui.resume.disabled = !exists || busy || run.online || !run.seeded;
   ui.late.disabled = !exists || busy || !run.seeded || run.online !== true || run.modes.latest.receiverVersion == null;
   ui.refresh.disabled = !exists || busy;

@@ -30,3 +30,27 @@ test('dashboard has responsive and reduced motion styles', () => {
   assert.match(css, /@media\(max-width:760px\)/);
   assert.match(css, /prefers-reduced-motion:reduce/);
 });
+
+test('the outage controls allow pause, seed, and resume in that order', async () => {
+  const { runInNewContext } = await import('node:vm');
+  const elements = new Map();
+  const document = { querySelector(selector) {
+    if (!elements.has(selector)) {
+      elements.set(selector, { addEventListener() {}, classList: { toggle() {} } });
+    }
+    return elements.get(selector);
+  } };
+  const fixture = JSON.parse(await readFile(path.join(root, 'test/fixtures/empty.json'), 'utf8'));
+  const context = { document, fixture, URLSearchParams, location: { search: '' }, setInterval() {} };
+  runInNewContext(app, context);
+
+  runInNewContext('run = fixture; updateControls()', context);
+  assert.equal(elements.get('#pause').disabled, false);
+  assert.equal(elements.get('#seed').disabled, true);
+  runInNewContext('run.online = false; updateControls()', context);
+  assert.equal(elements.get('#seed').disabled, false);
+  assert.equal(elements.get('#resume').disabled, true);
+  runInNewContext('run.seeded = true; updateControls()', context);
+  assert.equal(elements.get('#seed').disabled, true);
+  assert.equal(elements.get('#resume').disabled, false);
+});
